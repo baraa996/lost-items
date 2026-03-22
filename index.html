@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="theme-color" content="#667eea">
+    <title>منصة找回 | استرجاع القطع المفقودة</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>
+                <i class="fas fa-search"></i>
+                منصة استرجاع القطع
+            </h1>
+            <div class="header-actions">
+                <button class="login-btn" id="loginBtn">
+                    <i class="fas fa-lock" id="loginIcon"></i>
+                    <span id="loginBtnText">تسجيل الدخول</span>
+                </button>
+                <button class="icon-btn" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="icon-btn" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Admin Badge -->
+        <div id="adminBadge" class="admin-only" style="text-align: center;">
+            <span class="admin-badge">
+                <i class="fas fa-crown"></i> أنت الآن في وضع المدير - يمكنك الإضافة والتعديل
+            </span>
+        </div>
+        
+        <!-- Sync Status -->
+        <div id="syncStatus" class="sync-status">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <span id="syncStatusText">جاري الاتصال...</span>
+        </div>
+        
+        <!-- News Ticker -->
+        <div class="news-ticker">
+            <div class="ticker-container">
+                <div class="ticker-label">
+                    <i class="fas fa-bullhorn"></i>
+                    أخبار
+                </div>
+                <div class="ticker-content">
+                    <div class="ticker-text">
+                        🌟 مرحباً بك في منصة استرجاع القطع المفقودة | يمكنك تسجيل القطعة المفقودة أو المسروقة | نساعد بعضنا نرجع القطع لأصحابها | للتواصل عبر واتساب أو الاتصال المباشر
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card missing" data-filter="مفقودة">
+                <i class="fas fa-question-circle"></i>
+                <div class="stat-number" id="missingCount">0</div>
+                <div class="stat-label">مفقودة</div>
+            </div>
+            <div class="stat-card stolen" data-filter="مسروقة">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="stat-number" id="stolenCount">0</div>
+                <div class="stat-label">مسروقة</div>
+            </div>
+            <div class="stat-card returned" data-filter="مسترجعة">
+                <i class="fas fa-check-circle"></i>
+                <div class="stat-number" id="returnedCount">0</div>
+                <div class="stat-label">مسترجعة</div>
+            </div>
+            <div class="stat-card" data-filter="all">
+                <i class="fas fa-chart-line"></i>
+                <div class="stat-number" id="totalCount">0</div>
+                <div class="stat-label">إجمالي</div>
+            </div>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="ابحث عن قطعة... (نوع، ماركة، مكان، رقم تسلسلي)">
+        </div>
+        
+        <!-- Add Item Form (Admin Only) -->
+        <div id="addFormCard" class="form-card admin-only">
+            <div class="section-title">
+                <i class="fas fa-plus-circle"></i>
+                إضافة قطعة جديدة
+                <span class="admin-badge" style="background: var(--primary); font-size: 0.7rem; padding: 4px 10px;">للمدير فقط</span>
+            </div>
+            <form id="addForm">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <i class="fas fa-microchip"></i>
+                        <input type="text" id="itemType" placeholder="نوع القطعة" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-tag"></i>
+                        <input type="text" id="brand" placeholder="الشركة / الموديل" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-network-wired"></i>
+                        <input type="text" id="serial" placeholder="الرقم التسلسلي / MAC / IP" required>
+                    </div>
+                    <select id="status" required>
+                        <option value="">اختر الحالة</option>
+                        <option value="مفقودة">❓ مفقودة</option>
+                        <option value="مسروقة">⚠️ مسروقة</option>
+                    </select>
+                    <div class="input-group">
+                        <i class="fas fa-calendar-alt"></i>
+                        <input type="date" id="lostDate" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="location" placeholder="المكان" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-phone-alt"></i>
+                        <input type="text" id="contact" placeholder="طريقة التواصل (واتساب/رقم)" required>
+                    </div>
+                </div>
+                <textarea id="description" rows="2" placeholder="وصف إضافي (اختياري)..."></textarea>
+                
+                <div class="image-upload" onclick="document.getElementById('imageInput').click()">
+                    <i class="fas fa-camera"></i>
+                    <p>إضافة صورة للقطعة <span class="optional-badge">اختياري</span></p>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    <img id="imagePreview" class="image-preview">
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-save"></i>
+                    إضافة القطعة
+                </button>
+            </form>
+        </div>
+        
+        <!-- Items List -->
+        <div class="items-section">
+            <div class="section-title">
+                <i class="fas fa-list-ul"></i>
+                القطع المسجلة
+            </div>
+            
+            <div class="filter-tabs">
+                <div class="filter-tab active" data-filter="all">الكل</div>
+                <div class="filter-tab" data-filter="مفقودة">❓ مفقودة</div>
+                <div class="filter-tab" data-filter="مسروقة">⚠️ مسروقة</div>
+                <div class="filter-tab" data-filter="مسترجعة">✅ مسترجعة</div>
+            </div>
+            
+            <div id="itemsList" class="items-grid">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    جاري التحميل...
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <i class="fas fa-lock" style="font-size: 3rem; color: var(--primary); margin-bottom: 15px;"></i>
+            <h3>تسجيل الدخول</h3>
+            <p style="color: #6b7280; margin-bottom: 15px;">أدخل كلمة المرور للمتابعة</p>
+            <input type="password" id="adminPassword" placeholder="كلمة المرور">
+            <button id="submitLogin" class="btn btn-primary">دخول</button>
+            <button id="closeModal" class="btn" style="background: #9ca3af; margin-top: 10px;">إغلاق</button>
+            <div id="loginError" class="error-msg">❌ كلمة المرور غير صحيحة</div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>
+                <i class="fas fa-code"></i> 
+                تصميم وبرمجة 
+                <span class="developer">Abu-BaRaa</span>
+                <span class="heart">❤️</span>
+            </p>
+            <p>
+                <i class="fas fa-copyright"></i> 
+                جميع الحقوق محفوظة © 2024
+            </p>
+            <div class="footer-social">
+                <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-telegram"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
